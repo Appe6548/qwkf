@@ -1,4 +1,3 @@
-import { serve } from 'https://deno.land/std@0.220.1/http/server.ts';
 import { decrypt, encrypt, getSignature } from 'npm:@wecom/crypto';
 
 interface CryptoRequest {
@@ -100,6 +99,5 @@ async function handleRequest(request: Request): Promise<Response> {
 }
 
 // 启动服务器
-const port = 3001;
-console.log(`Crypto service running on http://localhost:${port}`);
-await serve(handleRequest, { port });
+console.log('Crypto service ready');
+Deno.serve(handleRequest);
